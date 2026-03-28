@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>気分deレシピ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>気分deレシピ</h1>
+            <p class="subtitle">今日の気分と冷蔵庫の中身から、ぴったりの料理を提案します</p>
+        </header>
+
+        <!-- ステップ1: 気分選択 -->
+        <section id="step-mood" class="step active">
+            <h2><span class="step-number">1</span>今日の気分は？</h2>
+            <div class="mood-grid">
+                <button class="mood-btn" data-mood="がっつり">
+                    <span class="mood-icon">🍖</span>
+                    <span class="mood-label">がっつり</span>
+                    <span class="mood-desc">お腹ペコペコ！</span>
+                </button>
+                <button class="mood-btn" data-mood="さっぱり">
+                    <span class="mood-icon">🥗</span>
+                    <span class="mood-label">さっぱり</span>
+                    <span class="mood-desc">軽めがいいな</span>
+                </button>
+                <button class="mood-btn" data-mood="あったかい">
+                    <span class="mood-icon">🍲</span>
+                    <span class="mood-label">あったかい</span>
+                    <span class="mood-desc">ほっこりしたい</span>
+                </button>
+                <button class="mood-btn" data-mood="ピリ辛">
+                    <span class="mood-icon">🌶️</span>
+                    <span class="mood-label">ピリ辛</span>
+                    <span class="mood-desc">刺激が欲しい！</span>
+                </button>
+                <button class="mood-btn" data-mood="おしゃれ">
+                    <span class="mood-icon">🍝</span>
+                    <span class="mood-label">おしゃれ</span>
+                    <span class="mood-desc">ちょっと特別に</span>
+                </button>
+                <button class="mood-btn" data-mood="手軽">
+                    <span class="mood-icon">⏱️</span>
+                    <span class="mood-label">手軽</span>
+                    <span class="mood-desc">パパっと作りたい</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ステップ2: 材料選択 -->
+        <section id="step-ingredients" class="step">
+            <h2><span class="step-number">2</span>冷蔵庫にある材料は？</h2>
+            <p class="step-hint">あてはまるものをすべて選んでください</p>
+
+            <div class="ingredient-categories">
+                <div class="ingredient-category">
+                    <h3>🥩 肉・魚</h3>
+                    <div class="ingredient-tags">
+                        <button class="ingredient-btn" data-ingredient="鶏肉">鶏肉</button>
+                        <button class="ingredient-btn" data-ingredient="豚肉">豚肉</button>
+                        <button class="ingredient-btn" data-ingredient="牛肉">牛肉</button>
+                        <button class="ingredient-btn" data-ingredient="ひき肉">ひき肉</button>
+                        <button class="ingredient-btn" data-ingredient="鮭">鮭</button>
+                        <button class="ingredient-btn" data-ingredient="エビ">エビ</button>
+                        <button class="ingredient-btn" data-ingredient="ツナ缶">ツナ缶</button>
+                        <button class="ingredient-btn" data-ingredient="ベーコン">ベーコン</button>
+                        <button class="ingredient-btn" data-ingredient="ウインナー">ウインナー</button>
+                    </div>
+                </div>
+                <div class="ingredient-category">
+                    <h3>🥬 野菜</h3>
+                    <div class="ingredient-tags">
+                        <button class="ingredient-btn" data-ingredient="玉ねぎ">玉ねぎ</button>
+                        <button class="ingredient-btn" data-ingredient="にんじん">にんじん</button>
+                        <button class="ingredient-btn" data-ingredient="じゃがいも">じゃがいも</button>
+                        <button class="ingredient-btn" data-ingredient="キャベツ">キャベツ</button>
+                        <button class="ingredient-btn" data-ingredient="白菜">白菜</button>
+                        <button class="ingredient-btn" data-ingredient="もやし">もやし</button>
+                        <button class="ingredient-btn" data-ingredient="トマト">トマト</button>
+                        <button class="ingredient-btn" data-ingredient="ほうれん草">ほうれん草</button>
+                        <button class="ingredient-btn" data-ingredient="ピーマン">ピーマン</button>
+                        <button class="ingredient-btn" data-ingredient="なす">なす</button>
+                        <button class="ingredient-btn" data-ingredient="大根">大根</button>
+                        <button class="ingredient-btn" data-ingredient="ねぎ">ねぎ</button>
+                        <button class="ingredient-btn" data-ingredient="にんにく">にんにく</button>
+                        <button class="ingredient-btn" data-ingredient="しょうが">しょうが</button>
+                        <button class="ingredient-btn" data-ingredient="きのこ類">きのこ類</button>
+                    </div>
+                </div>
+                <div class="ingredient-category">
+                    <h3>🥚 その他</h3>
+                    <div class="ingredient-tags">
+                        <button class="ingredient-btn" data-ingredient="卵">卵</button>
+                        <button class="ingredient-btn" data-ingredient="豆腐">豆腐</button>
+                        <button class="ingredient-btn" data-ingredient="チーズ">チーズ</button>
+                        <button class="ingredient-btn" data-ingredient="牛乳">牛乳</button>
+                        <button class="ingredient-btn" data-ingredient="バター">バター</button>
+                        <button class="ingredient-btn" data-ingredient="パスタ">パスタ</button>
+                        <button class="ingredient-btn" data-ingredient="ご飯">ご飯</button>
+                        <button class="ingredient-btn" data-ingredient="うどん">うどん</button>
+                        <button class="ingredient-btn" data-ingredient="パン">パン</button>
+                        <button class="ingredient-btn" data-ingredient="小麦粉">小麦粉</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-actions">
+                <button id="btn-back-to-mood" class="btn-secondary">戻る</button>
+                <button id="btn-find-recipes" class="btn-primary" disabled>レシピを探す</button>
+            </div>
+        </section>
+
+        <!-- ステップ3: レシピ一覧 -->
+        <section id="step-results" class="step">
+            <h2><span class="step-number">3</span>おすすめレシピ</h2>
+            <div id="results-info" class="results-info"></div>
+            <div id="recipe-list" class="recipe-list"></div>
+            <div id="no-results" class="no-results" style="display:none;">
+                <p>😢 条件に合うレシピが見つかりませんでした</p>
+                <p>材料を増やすか、別の気分を試してみてください</p>
+            </div>
+            <div class="step-actions">
+                <button id="btn-back-to-ingredients" class="btn-secondary">材料を変更</button>
+                <button id="btn-start-over" class="btn-secondary">最初からやり直す</button>
+            </div>
+        </section>
+
+        <!-- ステップ4: レシピ詳細 -->
+        <section id="step-detail" class="step">
+            <button id="btn-back-to-results" class="btn-back">← レシピ一覧に戻る</button>
+            <div id="recipe-detail" class="recipe-detail"></div>
+        </section>
+    </div>
+
+    <script src="recipes.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

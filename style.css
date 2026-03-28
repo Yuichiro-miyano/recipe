@@ -1,0 +1,537 @@
+/* === リセット・ベース === */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #e8633e;
+    --primary-light: #fce8e2;
+    --primary-dark: #c94e2a;
+    --accent: #2b9348;
+    --accent-light: #d4edda;
+    --bg: #faf8f5;
+    --surface: #ffffff;
+    --text: #2d2d2d;
+    --text-light: #6b6b6b;
+    --border: #e0dcd7;
+    --shadow: 0 2px 8px rgba(0,0,0,0.08);
+    --shadow-lg: 0 4px 20px rgba(0,0,0,0.12);
+    --radius: 12px;
+    --radius-sm: 8px;
+}
+
+body {
+    font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+}
+
+#app {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+}
+
+/* === ヘッダー === */
+header {
+    text-align: center;
+    padding: 32px 0 24px;
+}
+
+header h1 {
+    font-size: 2rem;
+    color: var(--primary);
+    letter-spacing: 0.05em;
+}
+
+.subtitle {
+    color: var(--text-light);
+    margin-top: 8px;
+    font-size: 0.95rem;
+}
+
+/* === ステップ === */
+.step {
+    display: none;
+}
+
+.step.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.step h2 {
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    font-size: 0.9rem;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.step-hint {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+}
+
+/* === 気分選択 === */
+.mood-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+.mood-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 20px 12px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.mood-btn:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+}
+
+.mood-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.mood-icon {
+    font-size: 2rem;
+}
+
+.mood-label {
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.mood-desc {
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+
+/* === 材料選択 === */
+.ingredient-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.ingredient-category h3 {
+    font-size: 1rem;
+    margin-bottom: 8px;
+    color: var(--text);
+}
+
+.ingredient-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ingredient-btn {
+    padding: 8px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.ingredient-btn:hover {
+    border-color: var(--accent);
+}
+
+.ingredient-btn.selected {
+    border-color: var(--accent);
+    background: var(--accent-light);
+    color: var(--accent);
+    font-weight: bold;
+}
+
+/* === ボタン === */
+.step-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.btn-primary {
+    padding: 12px 32px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--primary-dark);
+    box-shadow: var(--shadow);
+}
+
+.btn-primary:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    padding: 12px 24px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+    border-color: var(--text-light);
+    background: var(--bg);
+}
+
+.btn-back {
+    display: inline-block;
+    padding: 8px 0;
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 0.95rem;
+    cursor: pointer;
+    margin-bottom: 16px;
+}
+
+.btn-back:hover {
+    text-decoration: underline;
+}
+
+/* === レシピ一覧 === */
+.results-info {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+}
+
+.recipe-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.recipe-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.recipe-card:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow);
+    transform: translateY(-1px);
+}
+
+.recipe-card-icon {
+    font-size: 2.2rem;
+    flex-shrink: 0;
+}
+
+.recipe-card-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.recipe-card-name {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.recipe-card-meta {
+    display: flex;
+    gap: 16px;
+    margin-top: 4px;
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.recipe-card-match {
+    flex-shrink: 0;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    background: var(--accent-light);
+    color: var(--accent);
+}
+
+.no-results {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-light);
+}
+
+.no-results p:first-child {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+/* === レシピ詳細 === */
+.recipe-detail {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.detail-header {
+    background: var(--primary-light);
+    padding: 24px;
+    text-align: center;
+}
+
+.detail-header .detail-icon {
+    font-size: 3rem;
+}
+
+.detail-header h3 {
+    font-size: 1.5rem;
+    margin-top: 8px;
+}
+
+.detail-meta {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 12px;
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.detail-meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.detail-body {
+    padding: 24px;
+}
+
+/* 人数セレクタ */
+.serving-selector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 12px;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+}
+
+.serving-selector label {
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+.serving-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.serving-btn {
+    width: 32px;
+    height: 32px;
+    border: 1.5px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+}
+
+.serving-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.serving-count {
+    font-size: 1.3rem;
+    font-weight: bold;
+    min-width: 40px;
+    text-align: center;
+}
+
+/* 材料リスト */
+.detail-section {
+    margin-bottom: 24px;
+}
+
+.detail-section h4 {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--primary-light);
+}
+
+.ingredient-list {
+    list-style: none;
+}
+
+.ingredient-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.95rem;
+}
+
+.ingredient-list li:last-child {
+    border-bottom: none;
+}
+
+.ingredient-name {
+    font-weight: 500;
+}
+
+.ingredient-name.have {
+    color: var(--accent);
+}
+
+.ingredient-name.have::before {
+    content: "✓ ";
+}
+
+.ingredient-amount {
+    color: var(--text-light);
+}
+
+/* 手順 */
+.steps-list {
+    list-style: none;
+    counter-reset: step-counter;
+}
+
+.steps-list li {
+    counter-increment: step-counter;
+    padding: 12px 0 12px 44px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.steps-list li:last-child {
+    border-bottom: none;
+}
+
+.steps-list li::before {
+    content: counter(step-counter);
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 30px;
+    height: 30px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+/* 不足材料 */
+.missing-notice {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    color: #8d6e00;
+}
+
+.missing-notice strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* === レスポンシブ === */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .mood-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .mood-btn {
+        padding: 14px 8px;
+    }
+
+    .mood-icon {
+        font-size: 1.6rem;
+    }
+
+    .detail-meta {
+        flex-direction: column;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .recipe-card {
+        padding: 12px 14px;
+    }
+}
